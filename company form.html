@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Company Registration</title>
+</head>
+<link rel="stylesheet" href="company form.css">
+<body>
+<div class="container">
+  <h2>Company Registration</h2>
+  <form action="#" method="post" name="google-sheet">
+    <label for="companyName">Company Name</label>
+    <input type="text" id="companyName" name="CompanyName" required />
+
+    <label for="phone">Company Phone Number</label>
+    <input type="tel" id="phone" name="Contact" placeholder="123-456-7890" required />
+
+    <label for="education">Requirement Qualification</label>
+    <input type="text" name="Qualification">
+    <label for="post">Post</label>
+    <input type="text" name="Post"> 
+        <label for="deadline">Deadline for Finding Job</label>
+    <input type="date" id="deadline" name="Deadline" required />
+    <button type="submit" class="submit" name="submit">Submit </button>
+     <button type="reset" class="reset">Reset</button>
+   </form>
+</div>
+<script>
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbx6HYTfEUx4xDAjOTF5LzSmR3vYflUveJTRGXZiPfUW0Ejw7OyTdgnmgpMT2gtEb4rm/exec'
+            const form = document.forms['google-sheet']
+          
+            form.addEventListener('submit', e => {
+              e.preventDefault()
+              fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => alert("Thanks for Contacting us..! We Will Contact You Soon..."))
+                .catch(error => console.error('Error!', error.message))
+            })
+          </script>
+</body>
+</html>
